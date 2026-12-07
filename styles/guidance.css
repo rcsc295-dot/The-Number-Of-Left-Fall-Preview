@@ -1,0 +1,339 @@
+/* HELD METER / CONTEXTUAL HINTS */
+#held-meter {
+    width: 218px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.held-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+#held-number {
+    font:
+        24px Georgia,
+        serif;
+    letter-spacing: 0;
+}
+#held-segments {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+}
+#held-segments i {
+    flex: 1;
+    height: 6px;
+    border: 1px solid #31524770;
+    background: linear-gradient(
+        to right,
+        var(--green) var(--fill, 0%),
+        transparent var(--fill, 0%)
+    );
+}
+#held-unit {
+    display: block;
+    margin-top: 6px;
+    min-height: 10px;
+    font-size: 8px;
+    text-transform: none;
+    letter-spacing: 0.04em;
+}
+#context-hint {
+    position: fixed;
+    left: 38px;
+    bottom: 28px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: min(420px, calc(100vw - 44px));
+    padding: 10px 32px 10px 12px;
+    background: #f1eddf;
+    border: 1px solid #31524745;
+    box-shadow: 0 6px 24px #233e3510;
+}
+.keeper {
+    width: 76px;
+    height: 100px;
+    flex: 0 0 auto;
+}
+.keeper-message {
+    min-width: 0;
+}
+.keeper-name {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--soft);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+}
+.title-objective {
+    margin: -20px 0 30px;
+    color: var(--soft);
+    font:
+        18px/1.5 Georgia,
+        serif;
+}
+#context-text {
+    margin: 0;
+    font:
+        13px/1.65 Arial,
+        Helvetica,
+        sans-serif;
+}
+#context-close {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+    padding: 5px;
+    color: var(--soft);
+}
+body:has(#context-hint:not([hidden])) #footer-note {
+    visibility: hidden;
+}
+@media (max-width: 900px) {
+    header {
+        padding: 22px 133px 22px 22px;
+    }
+    .tools {
+        gap: 12px;
+    }
+    .tools button {
+        font-size: 9px;
+    }
+    #control {
+        right: 20px;
+        top: 23px;
+    }
+    .wordmark {
+        font-size: 16px;
+    }
+    footer {
+        left: 22px;
+        right: 22px;
+    }
+    #context-hint {
+        left: 22px;
+    }
+}
+@media (max-width: 650px) {
+    .wordmark {
+        display: none;
+    }
+    .tools {
+        gap: 10px;
+    }
+    .panel {
+        inset: 85px 15px 15px;
+        width: calc(100vw - 30px);
+    }
+    #hint {
+        bottom: 100px;
+    }
+    #held-meter {
+        width: 165px;
+    }
+    #context-hint {
+        bottom: 100px;
+    }
+    .ending-time h1 {
+        font-size: 20px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* VERSION 2.0 — guidance and the numeral ending keep the same paper and ink. */
+.instruction-keys strong {
+    font-size: clamp(17px, 2.4vw, 24px);
+}
+.ending-six-seven #end-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.ending-six-seven #end-caption,
+.ending-six-seven .rule {
+    display: none;
+}
+@media (max-width: 650px) {
+    .instruction-keys {
+        gap: 8px;
+    }
+}
+/* SHORT EVENTS — one warning, one skippable demonstration, no confirmation dialog. */
+#demo-controls {
+    position: fixed;
+    bottom: 7vh;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 4;
+    pointer-events: none;
+}
+#demo-skip {
+    pointer-events: auto;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* One DOM veil covers both the canvas and HUD; its clock is the existing game loop. */
+#cycle-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #000;
+    pointer-events: none;
+}
+#pause-screen {
+    z-index: 100;
+}
+#universe-caption {
+    position: fixed;
+    top: 16vh;
+    left: 50%;
+    width: min(600px, 88vw);
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    pointer-events: none;
+}
+#universe-caption h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    margin: 0 0 16px;
+}
+#universe-phase {
+    font:
+        15px/1.6 Georgia,
+        serif;
+}
+
+#cycle-veil { display: grid; place-items: center; }
+#instruction-demo { display: block; width: 100%; max-width: 440px; height: auto; margin: 12px auto; }
+#story-console { display:grid; gap:.55rem; margin:.75rem 0; padding:.75rem; border:1px solid currentColor; }
+#story-console .primary {width:100%; color:#203e34; background:#eeeada; border-color:#eeeada}
+#story-console .primary:hover {background:#fffaf0}
+#story-console label {display:flex; align-items:center; gap:.5rem}
+#story-console input[type=number] {width:4rem}
+#story-console button:not(.primary) {border:1px solid currentColor; padding:.35rem}
+#story-transport output {display:block; margin:.5rem 0}
+#keeper-caption {position:fixed; left:50%; top:11%; transform:translateX(-50%); z-index:4; text-align:center; pointer-events:none}
+#keeper-caption strong {font:normal clamp(20px,3vw,36px) Georgia,serif}
+#keeper-caption.night {color:#fff}
+#keeper-night {position:fixed; inset:0; z-index:15; background:#000;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#keeper-night blockquote {max-width:24em;margin:1.5rem;font:clamp(20px,3vw,32px)/1.55 Georgia,serif}
+@media (min-width: 720px) {
+    #control-panel:not([hidden]) ~ #keeper-night {padding-right:300px}
+}
+@media (max-width: 719px) {
+    body:has(#keeper-night:not([hidden])) #control-panel {inset:auto 12px 8px auto; max-height:32dvh}
+    #control-panel:not([hidden]) ~ #keeper-night {padding-bottom:34dvh}
+}
+#keeper-continue {color:white;border:1px solid white;margin:1rem;padding:.5rem 1.5rem}
+
+.keeper-blackout::after { opacity: 0 }
+.keeper-blackout #game-footer, .keeper-blackout #game-header { visibility: hidden }
+.keeper-blackout:not(:has(#story-transport:not([hidden]))) #control { visibility: hidden }
+
+.keeper-anger #stage { filter: sepia(.5) saturate(1.2); }
+.keeper-anger::after { background: #ad2623; opacity: .23; }
+.keeper-anger #keeper-caption { color: #742224; top: 8%; }
+
+#context-hint {background:transparent;border:0;box-shadow:none;pointer-events:none}
+#context-hint .keeper-message {background:#f1eddf;border:1px solid #31524745;padding:10px 20px 10px 12px;opacity:0;transition:opacity .25s}
+#context-hint.speaking .keeper-message {opacity:1}
+#context-hint #context-close, #blue-choice button {pointer-events:auto}
+#context-text {font-size:clamp(15px,1.35vw,18px);line-height:1.4}
+#blue-choice button {min-width:4.4em;background:var(--paper);margin:2px}
+#context-hint .keeper-message button {pointer-events:auto; min-height:34px; padding:4px 12px; border:1px solid currentColor}
+#context-hint #environment-actions {margin-top:6px}
+#context-hint #information-actions {gap:8px; flex-wrap:wrap}
+
+#anger-meter {position:absolute;bottom:100%;left:10px;font:10px Arial,sans-serif;letter-spacing:.08em;animation:meter-arrival .5s ease-out}
+#anger-meter progress {width:58px;height:6px;accent-color:#a44c43}
+@keyframes meter-arrival {from{opacity:0;transform:translateY(5px)}}
+#memory-keeper {position:fixed;left:50%;top:16%;transform:translateX(-50%);height:min(16vh,140px);pointer-events:none;z-index:4}
+#memory-keeper.enter-tv {left:calc(6% + var(--travel)*44%);top:calc(81% - var(--travel)*65%);opacity:calc(1 - var(--travel));height:100px}
+#revelation-speaker {display:block;font:600 .66em/1.6 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.55em}
+#revelation-line {display:block;min-height:2.9em}
+#keeper-transfer {position:fixed;left:calc(9% + var(--transfer)*80%);bottom:calc(10% + sin(var(--transfer)*3.14159)*12%);font:26px Georgia;color:var(--ink);z-index:5;pointer-events:none}
+#keeper-caption {top:30%;width:min(85vw,560px)}
+.keeper-blackout #control-panel {visibility:visible}
+.story-demo.keeper-blackout #game-header {visibility:visible}
+.story-demo.keeper-blackout #game-header > :not(#control) {visibility:hidden}
+.story-demo.keeper-blackout #control {visibility:visible}
+#guide-face {width:clamp(76px,8vw,103px);height:auto;aspect-ratio:76/100;object-fit:contain}
+#anger-meter {bottom:calc(50% + min(5.27vw,68px));left:8px}
+#story-console fieldset {min-width:0;border:1px solid #eeeada66;padding:.65rem;display:grid;gap:.5rem}
+#story-console legend {letter-spacing:.06em}
+#story-console select {max-width:100%;min-width:0}
+#battle-tools {display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+#battle-tools output,#battle-tools label {grid-column:1/-1}
+.keeper-fight #game-footer,.keeper-fight #wordmark,.keeper-fight #relationships,.keeper-fight #help {visibility:hidden}
+html:has(body.keeper-fight),body.keeper-fight {height:100%;overflow:hidden}
+body.keeper-fight #stage {position:fixed;inset:0;height:100dvh;touch-action:none}
+.keeper-fight #game-header {position:fixed}
+.keeper-fight #pause,.keeper-fight #control {color:#edf0e6;background:#303a35;border-color:#a4b2a4}
+.keeper-fight #boss-meter {top:3.7dvh;background:transparent;color:#e7ebde;width:min(42vw,400px)}
+.keeper-fight #boss-hp {appearance:none;border:1px solid #a2ac9b;background:#435047;height:7px}
+#boss-hp::-webkit-progress-bar {background:#435047}
+#boss-hp::-webkit-progress-value {background:#c67d71}
+#boss-hp::-moz-progress-bar {background:#c67d71}
+.keeper-fight #information-panel {position:fixed;min-width:0;max-width:none}
+.keeper-fight #information-panel.boss-screen #tv-screen {background:var(--phase-colour);padding:0}
+.keeper-fight #information-panel.boss-screen #story-face {width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.keeper-fight #boss-meter {left:5vw;transform:none;text-align:left;width:43vw}.keeper-fight #game-header{padding:10px 75px}.keeper-fight #control{top:10px;right:8px;font-size:10px;padding:5px}.keeper-fight #boss-meter strong {margin-left:.35em}}
+
+#boss-meter {position:fixed;z-index:4;left:50%;top:clamp(2px,1vh,10px);transform:translateX(-50%);width:min(310px,44vw);text-align:center;background:var(--paper);padding:.3rem .55rem;color:var(--ink);font:11px/1.35 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+#boss-meter strong {margin-left:.75em;font-weight:500}
+#boss-hp {display:block;width:100%;height:6px;accent-color:var(--ink);margin-top:4px}
+#boss-meter:has(progress[value="0"]) {background:white}
+#battle-loss {position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:var(--paper);padding:1.25rem 2rem}
+#battle-loss h2 {margin:.1rem 0 1rem;font:normal 26px Georgia,serif}
+#battle-retry {background:var(--paper);margin:0}
+#information-panel.boss-screen {top:var(--boss-bottom);transform:translate(-50%,-100%);width:var(--boss-width);border-color:var(--phase-colour)}
+.boss-screen #tv-screen {height:var(--boss-height);max-height:none}
+.boss-screen .tv-stand {display:none}
+.boss-screen.boss-hit #tv-screen {background:#f0dbc2}
+#context-hint.restored-context {bottom:16px;left:50%;transform:translateX(-50%);width:auto;max-width:min(95vw,490px);padding:0}
+#memory-keeper.enter-tv {left:var(--keeper-x);top:var(--keeper-y);height:var(--keeper-size);transform:translate(-50%,-50%)}
+#context-hint.restored-context {width:min(320px,92vw);left:clamp(min(165px,48vw),var(--context-x),max(calc(100vw - 165px),52vw));top:clamp(10px,var(--context-y),calc(100dvh - 155px));bottom:auto}
+#information-panel.boss-hit {box-shadow:0 0 0 3px #d2b54b}
+
+#player-meter {
+    position:fixed; z-index:4; left:50%; bottom:3.1dvh; transform:translateX(-50%);
+    width:min(86vw,740px); display:flex; align-items:center; justify-content:space-between;
+    gap:16px; pointer-events:none; color:#e7ebde; font:clamp(10px,1.5dvh,13px)/1.2 Arial,sans-serif;
+}
+.connection-gauge {flex:1; display:grid; grid-template-columns:auto 1fr; gap:4px 8px; align-items:end}
+.connection-gauge label {letter-spacing:.09em}
+#player-percent {font-variant-numeric:tabular-nums}
+#recovery-status {grid-area:1/2; color:#b7d7bb; text-align:right}
+#player-hp {grid-column:1/-1; width:100%; height:8px; appearance:none; border:1px solid #9bab9c; background:#26312c; accent-color:#a7c7ae}
+#player-hp::-webkit-progress-bar {background:#26312c}
+#player-hp::-webkit-progress-value {background:#a7c7ae}
+#player-hp::-moz-progress-bar {background:#a7c7ae}
+.combat-keys {text-align:right; color:#d2d9ce}
+#battle-loss {width:min(88vw,360px); box-shadow:0 5px 28px #17261d44; border:1px solid #7d897c}
+#battle-loss h2 {letter-spacing:.055em}
+#battle-loss button {display:block; width:100%; padding:.66rem}
+#battle-start-over {margin-top:.65rem; border:1px solid var(--line)}
+@media(max-width:650px){
+    #player-meter {gap:3px; flex-direction:column; align-items:stretch}
+    .combat-keys {text-align:center; font-size:10px}
+    .combat-keys br {display:none}
+    #combat-resources {margin-right:.65em}
+}
+
+#battle-loss-title:focus {outline:none}
+body:has(#battle-loss:not([hidden])) .combat-keys {visibility:hidden}

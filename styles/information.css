@@ -1,0 +1,251 @@
+/* One quiet central display; narrative choices replace ordinary status. */
+#information-panel {
+    position: fixed;
+    --tv-top: clamp(88px, 10vh, 110px);
+    top: var(--tv-top);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(550px, 52vw);
+    padding: 7px;
+    border: 5px solid #737a76;
+    border-radius: 13px;
+    background: #b7bdb7;
+    box-shadow:
+        inset 0 2px 0 #e1e4df,
+        0 3px 0 #48564c;
+    color: var(--ink);
+    z-index: 3;
+}
+#tv-screen {
+    height: clamp(210px, 25vh, 260px);
+    max-height: calc(var(--world-top, 45vh) - var(--tv-top) - 56px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: 11px 14px;
+    border: 2px solid #525e56;
+    border-radius: 7px;
+    background: #d4d8cf;
+    box-shadow: inset 0 2px 6px #35443a26;
+}
+.tv-antenna {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 52px;
+    height: 25px;
+    transform: translateX(-50%);
+}
+.tv-antenna i {
+    position: absolute;
+    bottom: 0;
+    left: 24px;
+    width: 4px;
+    height: 22px;
+    border-radius: 3px;
+    background: #6d7770;
+    transform-origin: bottom;
+    transform: rotate(-38deg);
+}
+.tv-antenna i + i {
+    transform: rotate(38deg);
+}
+.tv-stand {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 20px;
+    background: #747d75;
+}
+.tv-stand::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: -22px;
+    width: 52px;
+    height: 5px;
+    background: #747d75;
+    border-radius: 50%;
+}
+#information-panel[data-mode='scoreboard'] #tv-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+    container-type: size;
+}
+#six-seven-scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.16em;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    font:
+        400 clamp(48px, 8vw, 112px)/1 Georgia,
+        serif;
+    font-size: min(34cqw, 86cqh);
+    white-space: nowrap;
+}
+#environment-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 16px;
+    font-size: 10px;
+}
+#environment-actions button {
+    border-bottom: 1px solid #63736670;
+    padding: 3px 0;
+}
+#developer-controls {
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+}
+
+.information-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--soft);
+}
+#information-panel h2 {
+    font:
+        400 clamp(20px, 1.6vw, 23px)/1.2 Georgia,
+        serif;
+    margin: 9px 0 7px;
+}
+#information-text {
+    margin: 0;
+    font:
+        14px/1.6 Arial,
+        sans-serif;
+    max-width: 65ch;
+    min-height: 0;
+    overflow: auto;
+}
+.information-meta,
+#information-panel h2,
+#information-actions {
+    flex-shrink: 0;
+}
+#information-panel[data-mode='scoreboard'] #information-text {
+    font-size: 11px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#information-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+#information-actions:empty {
+    display: none;
+}
+#information-actions button {
+    border: 1px solid #31524760;
+    padding: 9px 12px;
+    background: #eee9da;
+    font-size: 11px;
+}
+#information-actions button:hover {
+    background: #d9dfcd;
+}
+
+#relationship-rows td:first-child {
+    min-width: 130px;
+}
+@media (max-width: 800px) {
+    #information-panel {
+        width: min(550px, calc(100vw - 36px));
+        --tv-top: 96px;
+        padding: 7px;
+        border-width: 5px;
+    }
+    #tv-screen {
+        height: clamp(200px, 25vh, 240px);
+        padding: 12px 14px;
+    }
+    .information-meta {
+        font-size: 8px;
+    }
+    #information-text {
+        font-size: 12px;
+    }
+    #information-panel h2 {
+        margin: 9px 0;
+        font-size: 22px;
+    }
+}
+@media (max-height: 600px) {
+    #information-panel {
+        --tv-top: 72px;
+        padding: 5px;
+        border-width: 4px;
+    }
+    #tv-screen {
+        height: 200px;
+        padding: 8px 13px;
+    }
+    .tv-antenna {
+        top: -22px;
+    }
+    .tv-antenna i {
+        height: 20px;
+    }
+    .tv-stand {
+        height: 10px;
+        top: calc(100% + 4px);
+    }
+    #information-panel h2 {
+        font-size: 18px;
+        margin: 6px 0;
+    }
+}
+
+
+/* The existing television keeps its glass, casing and aerial during the takeover. */
+#information-panel.keeper-broadcast {
+    --tv-top: clamp(70px, 8vh, 96px);
+    width: min(350px, 50vw);
+}
+.keeper-broadcast #tv-screen {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    height: clamp(80px, 15vh, 148px);
+    max-height: max(68px, calc(var(--world-top) - var(--tv-top) - 110px));
+    background: #e87663;
+    box-shadow: inset 0 0 15px #65242744;
+}
+.keeper-broadcast[data-pressure='tv-furious'] #tv-screen { background: #d74444; }
+.keeper-broadcast[data-pressure='tv-spent'] #tv-screen { background: #c79888; }
+.keeper-broadcast #tv-screen > :not(#story-face) { display:none; }
+#story-face { width: 85%; height: 98%; min-height:0; object-fit:fill; }
+#information-panel.keeper-broadcast #keeper-caption {
+    position:absolute; top:calc(100% + 26px); left:50%; width:min(85vw,520px);
+    color:var(--ink); line-height:1.1;
+}
+#keeper-caption #keeper-line {margin:.3rem 0; font: 500 clamp(12px,1.5vw,15px)/1.25 Arial,sans-serif;}
+#keeper-caption.find-friend strong {display:block;animation:find-friend-breath 2.1s ease-in-out infinite;}
+@keyframes find-friend-breath {50% { transform:scale(1.045); }}
+@media (prefers-reduced-motion:no-preference) {
+    .keeper-broadcast[data-pressure='tv-furious'] #story-face {animation:keeper-static .2s steps(2) infinite alternate;}
+    @keyframes keeper-static {to {transform:translate(1px,-1px);}}
+}
+@media (prefers-reduced-motion:reduce) {
+    #keeper-caption.find-friend strong {animation:none;}
+}
+
+#information-title.family-status {display:flex; justify-content:center; align-items:center; gap:.24em; flex:1; font-size:clamp(24px,4.5vw,55px)}
+.family-status [data-state="undiscovered"] {opacity:.38}
+.family-status [data-state="discovered"] {border-bottom:2px dotted currentColor}
+.family-status [data-state="qualified"] {background:var(--ink); color:var(--paper,#f1eddf); padding:0 .12em; border-radius:.08em}
+#keeper-pair {display:block; font:400 clamp(24px,3vw,40px)/1.15 Georgia,serif}
